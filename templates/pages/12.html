@@ -1,0 +1,2 @@
+<p>Choose the worker whose identity and bank statement you want to load. Switching closes the previous passport link.</p>
+<form method="post"><fieldset class="profilegrid"><legend>Demo worker</legend>{% for w in profiles %}<label><input type="radio" name="profile" value="{{w.id}}" {{'checked' if p.id==w.id}} required><span><strong>{{w.name}}</strong><small>{{w.kind}}</small></span></label>{% endfor %}</fieldset><button>Load profile</button></form>

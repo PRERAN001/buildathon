@@ -1,0 +1,4 @@
+{% from 'macros.html' import icon, nextbtn, metric, info, flags, score, limit with context %}
+{% from 'icons.html' import navicon %}
+{% set title = 'Income overview' if n==0 else steps[n] if n<11 else {11:'Lender passport',12:'Demo profiles',13:'Passport unavailable'}[n] %}
+{% include 'base_dashboard.html' %}

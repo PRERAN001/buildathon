@@ -1,0 +1,14 @@
+{% macro navicon(key) %}{% set paths={
+'overview':'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'wallet':'M3 6h17v14H3z M3 6l14-4v4 M16 11h5v5h-5z',
+'book':'M5 3h14v18H5z M9 7h6 M9 11h6 M9 16h3',
+'bank':'M2 8l10-6 10 6H2z M4 21h16 M6 11v7 M12 11v7 M18 11v7',
+'wave':'M2 17l6-7 4 4 8-10 M14 4h6v6',
+'cost':'M5 2h14v20l-3-2-4 2-4-2-3 2z M9 7h6 M9 11h6 M9 15h3',
+'share':'M8 11l8-5 M8 13l8 5 M7 12a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0 M21 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0 M21 19a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0',
+'phone':'M7 2h10v20H7z M10 18h4',
+'id':'M2 5h20v14H2z M6 10h3 M5 14h5 M13 10h5 M13 14h5',
+'shield':'M12 2l8 4v5c0 5-4 8-8 11-4-3-8-6-8-11V6z M8 12l3 3 5-6',
+'statement':'M5 2h10l4 4v16H5z M14 2v5h5 M8 11h8 M8 15h8 M8 18h5',
+'lock':'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3'} %}<svg viewBox="0 0 24 24" class="navicon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="{{paths[key]}}"/></svg>{% endmacro %}
+

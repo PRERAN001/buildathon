@@ -1,0 +1,10 @@
+{
+  "version":"score_v1.0","window_weeks":12,"min_active":8,"min_months":2,"history_months":6,
+  "weights":[35,25,15,15,10],"low_rank":3,"resilience_target":0.6,"trend_floor":0.7,"trend_span":0.3,"recent":4,
+  "bands":[80,60,40],"tier":[1,0.75,0.5,0],"weekly_cap":0.15,"monthly_multiplier":4.33,"income_multiple":1.5,
+  "first_cap":10000,"round_to":500,"weeks":26,"annual_rate":0.24,"fee":0.02,"weeks_per_year":52,
+  "pay_pct":0.15,"pause_pct":0.4,"max_pauses":2,"max_extension":8,"circular_hours":48,"tolerance":0.05,
+  "dressing_pct":0.4,"round_unit":1000,"round_majority":0.5,"consent_days":30,
+  "platforms":["Swiggy","Zomato","Uber","Rapido","Urban Company"],"lenders":["Bajaj Finance","HDFC Credila"],
+  "refunds":["refund","reversal","cashback"],"loan_words":["loan","disbursal"],"fuel_words":["fuel","petrol"],"emi_words":["emi","loan repayment"]
+}

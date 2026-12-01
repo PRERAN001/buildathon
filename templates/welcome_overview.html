@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"chart-orange":"#FFA45B","on-tertiary-container":"#a5d3ff","error-container":"#ffdad6","primary-fixed":"#e4dfff","background":"#fdf8ff","on-surface-variant":"#474556","inverse-primary":"#c5c0ff","on-error-container":"#93000a","text-body":"#2B2938","tint-lavender":"#ECE8FD","inverse-surface":"#312f3d","chart-sky":"#8EC5F7","text-ink":"#14121F","outline-variant":"#c8c4d9","primary":"#3300cf","chart-violet":"#8B7CF6","tint-sky":"#E4EEFB","danger-text":"#C93B3B","secondary-container":"#dbed5b","surface-bright":"#fdf8ff","on-secondary-container":"#5f6a00","chart-pink":"#F2709C","tint-lime":"#F1F8C9","chart-lime":"#D9F25A","error":"#ba1a1a","on-secondary-fixed":"#1a1e00","on-tertiary-fixed":"#001d32","primary-hover":"#3B21D1","on-surface":"#1c1a27","on-tertiary-fixed-variant":"#004b74","warning-text":"#B26A00","eyebrow-violet":"#6B52F0","container-lavender":"#EFEBFF","on-primary-container":"#cec9ff","primary-container":"#4b2ef0","secondary-fixed-dim":"#bfd041","on-primary-fixed-variant":"#3800e0","success-text":"#1E8E4E","focus-ring":"#1A5CFF","on-error":"#ffffff","surface":"#fdf8ff","on-secondary-fixed-variant":"#434b00","outline":"#777588","surface-variant":"#e5e0f3","danger-surface":"#FDE4E4","on-tertiary":"#ffffff","on-primary-fixed":"#140067","surface-container-highest":"#e5e0f3","on-secondary":"#ffffff","chart-green":"#5FD08B","surface-container-lowest":"#ffffff","canvas-lavender":"#F3F0FF","tertiary":"#00446b","secondary-fixed":"#dbed5b","surface-container-low":"#f7f1ff","card-border":"#ECE9F5","on-background":"#1c1a27","surface-tint":"#5238f6","inverse-on-surface":"#f4eeff","tertiary-container":"#1c5c88","success-surface":"#E3F6E8","tertiary-fixed":"#cde5ff","primary-fixed-dim":"#c5c0ff","secondary":"#5a6400","neutral-surface":"#F4F4F5","on-primary":"#ffffff","text-muted":"#6B6980","tertiary-fixed-dim":"#95ccfe","surface-container-high":"#ebe5f9","warning-surface":"#FFF1D6","tint-peach":"#FDEBDD","surface-container":"#f1ebfe","surface-dim":"#ddd7ea"},borderRadius:{DEFAULT:"1rem",lg:"2rem",xl:"3rem",full:"9999px"},spacing:{"space-xl":"6rem","space-md":"1.5rem","gutter-sm":"1rem","space-sm":"1rem","margin-mobile":"1.25rem",gutter:"1.5rem",margin:"3rem","space-xs":"0.5rem","space-lg":"3rem"},fontFamily:{"headline-lg":["\"Source Serif 4\""],"body-sm":["Inter"],eyebrow:["Inter"],"headline-lg-mobile":["\"Source Serif 4\""],"body-md":["Inter"],"headline-auth":["Inter"],"display-hero":["\"Source Serif 4\""],"headline-md":["\"Source Serif 4\""],"display-hero-mobile":["\"Source Serif 4\""],caption:["Inter"],"label-badge":["Inter"],lead:["Inter"]},fontSize:{"headline-lg":["44px",{lineHeight:"50px",letterSpacing:"-0.01em",fontWeight:"400"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],eyebrow:["12px",{lineHeight:"16px",letterSpacing:"0.08em",fontWeight:"600"}],"headline-lg-mobile":["32px",{lineHeight:"38px",fontWeight:"400"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-auth":["28px",{lineHeight:"34px",letterSpacing:"-0.01em",fontWeight:"600"}],"display-hero":["72px",{lineHeight:"76px",letterSpacing:"-0.02em",fontWeight:"400"}],"headline-md":["26px",{lineHeight:"32px",fontWeight:"400"}],"display-hero-mobile":["40px",{lineHeight:"46px",letterSpacing:"-0.01em",fontWeight:"400"}],caption:["12px",{lineHeight:"16px",fontWeight:"400"}],"label-badge":["12px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"600"}],lead:["20px",{lineHeight:"28px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(20,18,31,0.04)]"><div class="h-20 max-w-[1240px] mx-auto px-margin-mobile md:px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-sm"><img alt="Income Passport Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrARfRMKzGoPhLWo2kFM5fgGYflejRCJ4yX7bOeJjbeGEceVIll31J8N-bu3CwQUbEeeG2pcSTT93iXkHUBI0FYyIKg5aFBXOMW1FuOWEN4CIea4tKt3ZGLSsSuY0E0WYlmhrTGX96FcDczCL-v_gycCqDrYAPRXqvvWZdTxpfj0s69wg1qfaMGvDwAO9JCPwGKxm8G8OeYhxKzQp7v071xL-OeZP3TfzxGOWmvyhasjkQ"/><a class="font-headline-md text-headline-md text-text-ink hover:text-primary transition-colors flex items-center" data-path="home" href="/"><span>income passport<span class="text-primary-container font-bold">.</span></span></a></div><nav class="hidden lg:flex items-center gap-space-md" data-active-classes="text-primary font-semibold"><a class="text-body-sm font-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it works</a><a class="text-body-sm font-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="for-lenders" href="#">For lenders</a><div class="relative group py-2"><button class="flex items-center gap-1 text-body-sm font-body-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span>Language (EN ▾)</span></button></div><a class="text-body-sm font-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="/step/1">Login</a></nav><div class="flex items-center gap-space-xs md:gap-space-sm"><a class="hidden sm:inline-flex items-center justify-center h-[48px] px-space-md rounded-full bg-surface-container-lowest text-primary font-body-sm text-body-sm font-semibold border border-primary-container hover:bg-tint-lavender transition-all" data-path="lender-portal" href="#">I am a lender</a><a class="inline-flex items-center justify-center h-[48px] md:h-[52px] px-space-md md:px-space-lg rounded-full bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold shadow-[0_8px_24px_rgba(75,46,240,0.2)] hover:bg-primary-hover transition-all" data-path="consent-and-onboarding" href="/step/1">Get started</a><img alt="Profile" class="w-8 h-8 rounded-full object-cover ml-space-xs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYoCpLiHNMMIuy1fv_n8byAf3ikuUHtSiawll3SwuEsyJDMECgf58FfnqK7r90UqF1L-ueb8hsz7wbMHm5nzWARcutUScRailqNu8uxHJlEIvlldrkncFYKj_cE4nM0TuWWnLuooLYH9Aa_-xjdb5pMm6sMjOdbX0AYlqkNtShqvwVWVxG-trz5_xtGupaAIArjchCMmyZEEvr5j9uKDmB00rKqWRPYjM7_esdaBQL"/></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full">
+<!-- SECTION 1: HERO -->
+<section class="relative w-full overflow-hidden bg-gradient-to-b from-canvas-lavender/60 via-surface to-surface pb-space-lg lg:pb-space-xl">
+<!-- Subtle Ambient Glow -->
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[840px] h-[360px] bg-primary-fixed/30 rounded-full blur-[110px] pointer-events-none"></div>
+<div class="max-w-[1240px] mx-auto px-margin-mobile md:px-margin pt-space-md lg:pt-space-lg relative z-10">
+<!-- Top Announcement Pill -->
+<div class="flex items-center justify-start mb-space-md">
+<a class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest shadow-sm hover:shadow-md transition-all group" href="#">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-caption font-label-badge bg-warning-surface text-warning-text uppercase tracking-wider">Demo</span>
+<span class="font-body-sm text-body-sm text-text-body font-medium flex items-center gap-1 group-hover:text-primary transition-colors">
+            How income verification works 
+            <span class="material-symbols-outlined text-[16px] text-primary-container transition-transform group-hover:translate-x-0.5">arrow_forward</span>
+</span>
+</a>
+</div>
+<!-- Hero Two-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-space-md items-center">
+<!-- Left Column: Copy & Actions -->
+<div class="lg:col-span-6 flex flex-col items-start pr-0 lg:pr-space-xs">
+<h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero text-text-ink tracking-tight mb-space-sm">
+            Show your <mark class="bg-secondary-container text-text-ink px-1.5 py-0.5 rounded-md inline-block">real income</mark>. Get a fair loan.
+          </h1>
+<p class="font-lead text-lead text-on-surface-variant max-w-xl mb-space-md leading-relaxed">
+<strong class="font-semibold text-text-ink">No salary slip needed.</strong> Income Passport verifies your work income from your bank data, with your permission, and sizes a loan that bends with your week.
+          </p>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-xs sm:gap-space-sm mb-space-md">
+<a class="inline-flex items-center justify-center h-[52px] px-space-lg rounded-full bg-primary-container text-on-primary font-body-md text-body-md font-semibold shadow-[0_8px_24px_rgba(75,46,240,0.25)] hover:bg-primary-hover transition-all" href="/step/1">
+              Get started
+            </a>
+<a class="inline-flex items-center justify-center h-[52px] px-space-md rounded-full bg-surface-container-lowest text-primary font-body-md text-body-md font-semibold shadow-sm hover:bg-tint-lavender transition-all" href="#">
+              I am a lender
+            </a>
+</div>
+<!-- Trust / Demo Stack Indicator -->
+<div class="flex items-center gap-space-xs pt-1">
+<div class="flex -space-x-2 overflow-hidden">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-tint-lavender text-eyebrow-violet text-caption font-semibold">RK</span>
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-tint-lime text-secondary text-caption font-semibold">AM</span>
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-tint-sky text-tertiary text-caption font-semibold">PD</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-chart-green animate-pulse"></span>
+<span class="font-caption text-caption text-text-muted">Demo with sample data · Safe and confidential</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Stage with Archetype Graphic & Floating Telemetry -->
+<div class="lg:col-span-6 relative mt-space-md lg:mt-0 flex items-center justify-center">
+<div class="relative w-full max-w-[500px] h-[520px] flex items-center justify-center">
+<!-- Pale Violet Architectural Arch Backdrop -->
+<div class="absolute bottom-0 w-[380px] h-[450px] bg-canvas-lavender rounded-t-[190px] rounded-b-[32px] -z-0"></div>
+<!-- Central Rider Portrait -->
+<div class="relative z-10 w-[310px] h-[400px] rounded-[32px] overflow-hidden shadow-xl">
+<img alt="Smiling delivery partner in clean polo shirt" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYoCpLiHNMMIuy1fv_n8byAf3ikuUHtSiawll3SwuEsyJDMECgf58FfnqK7r90UqF1L-ueb8hsz7wbMHm5nzWARcutUScRailqNu8uxHJlEIvlldrkncFYKj_cE4nM0TuWWnLuooLYH9Aa_-xjdb5pMm6sMjOdbX0AYlqkNtShqvwVWVxG-trz5_xtGupaAIArjchCMmyZEEvr5j9uKDmB00rKqWRPYjM7_esdaBQL"/>
+</div>
+<!-- Floating Overlay Card 1: Top Right "Verified ✓" Chip & Work income -->
+<div class="absolute -top-3 right-0 sm:right-4 z-20 bg-surface-container-lowest rounded-2xl p-3.5 shadow-[0_8px_24px_rgba(20,18,31,0.08)] flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-success-surface flex items-center justify-center text-success-text">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-text-muted">Direct AA Sync</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-ink">Work income counted</span>
+</div>
+</div>
+<!-- Floating Overlay Card 2: Bottom Left "Verified income" Last 12 weeks -->
+<div class="absolute bottom-3 -left-3 sm:-left-6 z-20 bg-surface-container-lowest rounded-2xl p-4 shadow-[0_12px_28px_rgba(20,18,31,0.1)] w-[240px]">
+<div class="flex items-center justify-between mb-2">
+<span class="font-caption text-caption font-semibold text-text-ink">Verified income</span>
+<span class="px-2 py-0.5 rounded-full bg-tint-lavender text-eyebrow-violet text-[10px] font-label-badge font-bold uppercase">Last 12 wks</span>
+</div>
+<!-- Source Split Rows -->
+<div class="space-y-1.5 mb-2.5">
+<div class="flex items-center justify-between text-caption font-body-sm">
+<span class="flex items-center gap-1.5 text-on-surface-variant font-medium">
+<span class="w-2 h-2 rounded-full bg-chart-orange"></span> Swiggy
+                  </span>
+<span class="text-text-ink font-semibold">₹41,200 <span class="text-text-muted text-[11px] font-normal">(58%)</span></span>
+</div>
+<div class="flex items-center justify-between text-caption font-body-sm">
+<span class="flex items-center gap-1.5 text-on-surface-variant font-medium">
+<span class="w-2 h-2 rounded-full bg-chart-pink"></span> Zomato
+                  </span>
+<span class="text-text-ink font-semibold">₹29,500 <span class="text-text-muted text-[11px] font-normal">(42%)</span></span>
+</div>
+</div>
+<!-- Total Metric Foot -->
+<div class="pt-2 bg-surface-container-low rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+<span class="font-caption text-caption text-text-muted">Total verifiable</span>
+<span class="font-body-sm text-body-sm font-bold text-primary">₹70,700</span>
+</div>
+</div>
+<!-- Floating Overlay Card 3: Bottom Right "Weekly payment" with 2-Color Segment Bar -->
+<div class="absolute -bottom-4 right-2 sm:right-2 z-20 bg-surface-container-lowest rounded-2xl p-4 shadow-[0_12px_28px_rgba(20,18,31,0.1)] w-[220px]">
+<div class="flex items-center justify-between mb-1">
+<span class="font-caption text-caption text-text-muted">Weekly safe payment</span>
+<span class="w-2 h-2 rounded-full bg-chart-green"></span>
+</div>
+<div class="font-headline-md text-headline-md text-text-ink mb-2">₹409<span class="text-caption font-normal text-text-muted"> /wk</span></div>
+<!-- Two-color Progress bar (Counted vs Not Counted) -->
+<div class="w-full h-2 rounded-full bg-neutral-surface overflow-hidden flex mb-1.5">
+<div class="h-full bg-primary-container" style="width: 69%;"></div>
+<div class="h-full bg-outline-variant" style="width: 31%;"></div>
+</div>
+<div class="flex items-center justify-between text-[11px] font-caption text-text-muted">
+<span class="text-primary font-medium">Counted 69%</span>
+<span>Not counted 31%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Trust Ribbon: Income sources recognized -->
+<div class="mt-space-lg pt-space-md text-center">
+<h3 class="font-headline-md text-headline-md text-text-muted mb-space-sm font-normal">
+          Income sources we recognise
+        </h3>
+<div class="flex flex-wrap items-center justify-center gap-8 md:gap-14 opacity-75">
+<span class="font-body-md text-lead font-semibold tracking-tight text-on-surface-variant">Swiggy</span>
+<span class="font-body-md text-lead font-semibold tracking-tight text-on-surface-variant">Zomato</span>
+<span class="font-body-md text-lead font-semibold tracking-tight text-on-surface-variant">Uber</span>
+<span class="font-body-md text-lead font-semibold tracking-tight text-on-surface-variant">Rapido</span>
+<span class="font-body-md text-lead font-semibold tracking-tight text-on-surface-variant">Urban Company</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: 2x2 PASTEL FEATURE CARDS -->
+<section class="w-full py-space-xl bg-surface">
+<div class="max-w-[1240px] mx-auto px-margin-mobile md:px-margin">
+<!-- Section Header -->
+<div class="mb-space-lg text-left max-w-2xl">
+<span class="font-eyebrow text-eyebrow uppercase text-eyebrow-violet tracking-widest block mb-space-xs">
+          VERIFY, SCORE, BORROW
+        </span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-ink font-normal">
+          Every income job, done right.
+        </h2>
+</div>
+<!-- 2x2 Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Feature Card 1: Lavender (Verified Income) -->
+<div class="bg-tint-lavender rounded-[24px] p-space-md md:p-space-lg flex flex-col justify-between overflow-hidden relative group">
+<div class="mb-space-md">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest text-eyebrow-violet font-label-badge text-label-badge uppercase tracking-wider mb-space-xs shadow-sm">
+              VERIFIED INCOME
+            </span>
+<h3 class="font-headline-md text-headline-md text-text-ink mt-2 mb-2 font-normal">
+              See what really counts as income.
+            </h3>
+<p class="font-body-sm text-body-sm text-text-muted max-w-md">
+              Automated reconciliation separates personal transfers from gig remittances so lenders see transparent, repeatable revenue.
+            </p>
+</div>
+<!-- Bottom-bleeding UI Mockup: Income breakdown table -->
+<div class="w-full bg-surface-container-lowest rounded-t-2xl p-space-sm shadow-md mt-4">
+<div class="flex items-center justify-between pb-2 mb-2 text-caption font-caption text-text-muted">
+<span>Verified Payout Source</span>
+<span>12-Wk Aggregate</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-chart-orange"></span>
+<span class="font-body-sm text-body-sm font-semibold text-text-ink">Swiggy Delivery Payouts</span>
+</div>
+<span class="font-body-sm text-body-sm font-bold text-text-ink">₹41,200</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-chart-pink"></span>
+<span class="font-body-sm text-body-sm font-semibold text-text-ink">Zomato Food Rider Payouts</span>
+</div>
+<span class="font-body-sm text-body-sm font-bold text-text-ink">₹29,500</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Feature Card 2: Lime (Stability Score) -->
+<div class="bg-tint-lime rounded-[24px] p-space-md md:p-space-lg flex flex-col justify-between overflow-hidden relative group">
+<div class="mb-space-md">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest text-secondary font-label-badge text-label-badge uppercase tracking-wider mb-space-xs shadow-sm">
+              STABILITY SCORE
+            </span>
+<h3 class="font-headline-md text-headline-md text-text-ink mt-2 mb-2 font-normal">
+              A score that explains itself.
+            </h3>
+<p class="font-body-sm text-body-sm text-on-secondary-container max-w-md">
+              Clear breakdown across consistency, volatility, and tenure so you always know why credit decisions are made.
+            </p>
+</div>
+<!-- Bottom-bleeding UI Mockup: Score Ring 89 & 5 Dimension Bars -->
+<div class="w-full bg-surface-container-lowest rounded-t-2xl p-space-sm shadow-md mt-4 flex flex-col sm:flex-row items-center gap-space-sm">
+<!-- Score Ring Mini Visualization -->
+<div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+<svg class="w-24 h-24 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="89, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-headline-md text-headline-md font-bold text-text-ink leading-none">89</span>
+<span class="text-[9px] font-caption text-success-text font-bold">EXCELLENT</span>
+</div>
+</div>
+<!-- Five Dimension Bars -->
+<div class="flex-1 w-full space-y-1.5">
+<div>
+<div class="flex justify-between text-caption font-caption text-text-muted mb-0.5">
+<span>Weekly Consistency</span>
+<span class="font-semibold text-text-ink">94%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-chart-green" style="width: 94%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-caption font-caption text-text-muted mb-0.5">
+<span>Platform Diversification</span>
+<span class="font-semibold text-text-ink">86%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-chart-violet" style="width: 86%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-caption font-caption text-text-muted mb-0.5">
+<span>Tenure Resilience</span>
+<span class="font-semibold text-text-ink">90%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-chart-sky" style="width: 90%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Feature Card 3: Sky (Safe Loan) -->
+<div class="bg-tint-sky rounded-[24px] p-space-md md:p-space-lg flex flex-col justify-between overflow-hidden relative group">
+<div class="mb-space-md">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest text-tertiary-container font-label-badge text-label-badge uppercase tracking-wider mb-space-xs shadow-sm">
+              SAFE LOAN
+            </span>
+<h3 class="font-headline-md text-headline-md text-text-ink mt-2 mb-2 font-normal">
+              A limit built on your slow weeks.
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+              Borrowing limits are matched against your minimum verified troughs—not peak spikes—preventing payment stress.
+            </p>
+</div>
+<!-- Bottom-bleeding UI Mockup: Loan Capacity Ladder -->
+<div class="w-full bg-surface-container-lowest rounded-t-2xl p-space-sm shadow-md mt-4">
+<div class="flex items-center justify-between mb-3">
+<span class="font-body-sm text-body-sm font-semibold text-text-ink">Recommended Safe Ladder</span>
+<span class="px-2 py-0.5 rounded-full bg-success-surface text-success-text text-caption font-medium">Verified Range</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="p-3 bg-surface-container-low rounded-xl">
+<span class="font-caption text-caption text-text-muted block">Baseline Micro</span>
+<span class="font-headline-md text-headline-md font-bold text-text-ink">₹10,000</span>
+<span class="font-caption text-[11px] text-success-text block mt-1">₹310 / week auto-repay</span>
+</div>
+<div class="p-3 bg-tint-lavender rounded-xl">
+<span class="font-caption text-caption text-eyebrow-violet block">Extended Max</span>
+<span class="font-headline-md text-headline-md font-bold text-primary-container">₹21,000</span>
+<span class="font-caption text-[11px] text-text-muted block mt-1">Adaptive flex tenor</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Feature Card 4: Peach (Share With Lender) -->
+<div class="bg-tint-peach rounded-[24px] p-space-md md:p-space-lg flex flex-col justify-between overflow-hidden relative group">
+<div class="mb-space-md">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest text-warning-text font-label-badge text-label-badge uppercase tracking-wider mb-space-xs shadow-sm">
+              SHARE WITH LENDER
+            </span>
+<h3 class="font-headline-md text-headline-md text-text-ink mt-2 mb-2 font-normal">
+              One link a bank can trust.
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+              Deliver tamper-proof cryptographic proofs directly to authorized NBFCs via verified RBI Account Aggregator rails.
+            </p>
+</div>
+<!-- Bottom-bleeding UI Mockup: Phone view with QR Code -->
+<div class="w-full bg-surface-container-lowest rounded-t-2xl p-space-sm shadow-md mt-4 flex items-center justify-between">
+<div class="space-y-1">
+<span class="font-caption text-caption font-semibold text-text-ink">Instant Token Access</span>
+<p class="font-caption text-caption text-text-muted max-w-[180px]">Scan via partner bank portal or share one-time secure link.</p>
+<div class="pt-1 flex items-center gap-1.5 text-primary text-caption font-semibold">
+<span>passport.in/p/8df92</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</div>
+</div>
+<!-- Stylized Crisp QR Graphic -->
+<div class="w-20 h-20 bg-surface-container p-2 rounded-xl flex items-center justify-center">
+<div class="w-full h-full grid grid-cols-4 gap-1 p-1 bg-surface rounded">
+<div class="bg-text-ink rounded-sm"></div>
+<div class="bg-text-ink rounded-sm"></div>
+<div class="bg-surface-container rounded-sm"></div>
+<div class="bg-text-ink rounded-sm"></div>
+<div class="bg-surface-container rounded-sm"></div>
+<div class="bg-text-ink rounded-sm"></div>
+<div class="bg-text-ink rounded-sm"></div>
+<div class="bg-surface-container rounded-sm"></div>
+<div class="bg-text-ink rounded-sm"></div>
+<div class="bg-surface-container rounded-sm"></div>
+<div class="bg-text-ink rounded-sm"></div>
+<div class="bg-text-ink rounded-sm"></div>
+<div class="bg-text-ink rounded-sm"></div>
+<div class="bg-text-ink rounded-sm"></div>
+<div class="bg-surface-container rounded-sm"></div>
+<div class="bg-text-ink rounded-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: STEPPER & HOW IT WORKS CONTAINER -->
+<section class="w-full py-space-xl bg-surface">
+<div class="max-w-[1240px] mx-auto px-margin-mobile md:px-margin">
+<!-- High-Elevation Editorial Lavender Master Container -->
+<div class="w-full bg-container-lavender rounded-[28px] p-space-md sm:p-space-lg md:p-space-xl relative overflow-hidden shadow-sm">
+<!-- Container Header -->
+<div class="text-left mb-space-lg">
+<span class="font-eyebrow text-eyebrow uppercase text-eyebrow-violet tracking-widest block mb-space-xs">
+            HOW IT WORKS
+          </span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-ink font-normal">
+            Your Passport, built in <mark class="bg-secondary-container text-text-ink px-1.5 py-0.5 rounded-md inline-block">three steps</mark>.
+          </h2>
+</div>
+<!-- 3-Step Horizontal Stepper Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-space-lg relative">
+<!-- Step 1 Card -->
+<div class="bg-surface-container-lowest rounded-[24px] p-space-md shadow-[0_8px_24px_rgba(20,18,31,0.04)] flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-body-sm mb-space-sm">
+                1
+              </div>
+<h3 class="font-headline-md text-headline-md text-text-ink mb-2">
+                Allow your bank data
+              </h3>
+<p class="font-body-sm text-body-sm text-text-muted mb-space-md">
+                One-tap consent through RBI licensed Account Aggregators. You never share your banking passwords.
+              </p>
+</div>
+<!-- Visual: Bank row indicators -->
+<div class="space-y-2 pt-space-xs border-t border-card-border">
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">account_balance</span>
+<span class="font-body-sm text-caption font-semibold text-text-ink">HDFC Bank ··· 4019</span>
+</div>
+<span class="text-success-text text-caption font-semibold">Linked</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">account_balance</span>
+<span class="font-body-sm text-caption font-semibold text-text-ink">State Bank of India ··· 9822</span>
+</div>
+<span class="text-success-text text-caption font-semibold">Linked</span>
+</div>
+</div>
+</div>
+<!-- Step 2 Card -->
+<div class="bg-surface-container-lowest rounded-[24px] p-space-md shadow-[0_8px_24px_rgba(20,18,31,0.04)] flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-body-sm mb-space-sm">
+                2
+              </div>
+<h3 class="font-headline-md text-headline-md text-text-ink mb-2">
+                We separate work income
+              </h3>
+<p class="font-body-sm text-body-sm text-text-muted mb-space-md">
+                Intelligent parsing detects gig earnings while strictly isolating personal UPI transfers and loans.
+              </p>
+</div>
+<!-- Visual: Separator List with Green Ticks -->
+<div class="space-y-2 pt-space-xs border-t border-card-border">
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-success-text">check_circle</span>
+<span class="font-body-sm text-caption font-medium text-text-ink">Swiggy Tech Settlements</span>
+</div>
+<span class="text-caption font-semibold text-text-ink">₹3,450 / wk</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-success-text">check_circle</span>
+<span class="font-body-sm text-caption font-medium text-text-ink">Zomato Rider Remittance</span>
+</div>
+<span class="text-caption font-semibold text-text-ink">₹2,800 / wk</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-tint-peach/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-warning-text">remove_circle_outline</span>
+<span class="font-body-sm text-caption text-text-muted">Own transfers excluded</span>
+</div>
+<span class="text-caption text-text-muted">Filtered</span>
+</div>
+</div>
+</div>
+<!-- Step 3 Card -->
+<div class="bg-surface-container-lowest rounded-[24px] p-space-md shadow-[0_8px_24px_rgba(20,18,31,0.04)] flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-body-sm mb-space-sm">
+                3
+              </div>
+<h3 class="font-headline-md text-headline-md text-text-ink mb-2">
+                See it before you borrow
+              </h3>
+<p class="font-body-sm text-body-sm text-text-muted mb-space-md">
+                Review your portable score and safe borrowing limits in full privacy before any lender views it.
+              </p>
+</div>
+<!-- Visual: Green-tint card with Live Pill & Mini Score Ring 89 -->
+<div class="p-3 bg-success-surface rounded-2xl flex items-center justify-between border-t border-card-border">
+<div class="space-y-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface text-success-text text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-success-text"></span> Live
+                </span>
+<span class="font-body-sm text-caption font-semibold text-text-ink block">Passport Active</span>
+<span class="font-caption text-[11px] text-text-muted block">Ready to share safely</span>
+</div>
+<!-- Mini Ring 89 -->
+<div class="relative w-14 h-14 flex items-center justify-center">
+<svg class="w-14 h-14 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-outline-variant/30" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-success-text" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="89, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-body-sm text-body-sm font-bold text-text-ink">89</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Master Actions within Step Container -->
+<div class="flex flex-col sm:flex-row items-center justify-start gap-space-md pt-2">
+<a class="inline-flex items-center justify-center h-[52px] px-space-lg rounded-full bg-primary-container text-on-primary font-body-md text-body-md font-semibold shadow-[0_8px_24px_rgba(75,46,240,0.25)] hover:bg-primary-hover transition-all" href="/step/1">
+            Get started
+          </a>
+<a class="font-body-md text-body-md font-semibold text-primary hover:text-primary-hover transition-colors flex items-center gap-1" href="#">
+<span>See a sample Passport</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<span class="font-caption text-caption text-text-muted sm:ml-auto">
+            No credit card. No documents. 100% consent-driven.
+          </span>
+</div>
+</div>
+</div>
+</section>
+<!-- FLOATING CONCIERGE HELP BUBBLE (Bottom Right) -->
+<aside class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-surface-container-lowest px-4 py-2.5 rounded-full shadow-[0_12px_32px_rgba(20,18,31,0.12)] border border-card-border hover:shadow-lg transition-all cursor-pointer group">
+<div class="relative">
+<img alt="Support agent" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYoCpLiHNMMIuy1fv_n8byAf3ikuUHtSiawll3SwuEsyJDMECgf58FfnqK7r90UqF1L-ueb8hsz7wbMHm5nzWARcutUScRailqNu8uxHJlEIvlldrkncFYKj_cE4nM0TuWWnLuooLYH9Aa_-xjdb5pMm6sMjOdbX0AYlqkNtShqvwVWVxG-trz5_xtGupaAIArjchCMmyZEEvr5j9uKDmB00rKqWRPYjM7_esdaBQL"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-chart-green border-2 border-surface"></span>
+</div>
+<div class="flex flex-col pr-1">
+<span class="font-caption text-caption text-text-ink font-medium">Hi! What can I help you with?</span>
+<span class="font-caption text-[11px] text-text-muted">Instant assistant online</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-primary-container group-hover:scale-110 transition-transform">chat</span>
+</aside>
+</div>
+<script>
+  // Simple micro-interaction for announcement pill click
+  document.addEventListener('DOMContentLoaded', () => {
+    const pill = document.querySelector('aside');
+    if (pill) {
+      pill.addEventListener('click', () => {
+        pill.classList.toggle('scale-95');
+        setTimeout(() => pill.classList.remove('scale-95'), 150);
+      });
+    }
+  });
+</script></main><footer class="w-full bg-surface-container-low pt-space-xl pb-space-lg"><div class="max-w-[1240px] mx-auto px-margin-mobile md:px-margin"><div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-space-lg"><div class="md:col-span-5 space-y-space-sm"><div class="flex items-center gap-space-xs"><span class="font-headline-md text-headline-md text-text-ink">income passport<span class="text-primary-container font-bold">.</span></span></div><p class="font-body-sm text-body-sm text-text-muted max-w-sm">Empowering India's non-traditional earners and gig-economy workers to turn bank account statements into portable, verified financial credentials.</p><div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-success-surface text-success-text text-caption font-caption font-medium"><span>✓ Account Aggregator (RBI Licensed) Ecosystem</span></div></div><div class="md:col-span-2 space-y-space-xs"><h4 class="font-eyebrow text-eyebrow uppercase text-eyebrow-violet tracking-wider">Workers</h4><ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant"><li class="hover:text-on-surface transition-colors"><a data-path="how-it-works" href="#">How it works</a></li><li class="hover:text-on-surface transition-colors"><a data-path="stability-score" href="#">Stability Score</a></li><li class="hover:text-on-surface transition-colors"><a data-path="consent-and-onboarding" href="/step/1">Connect Banks</a></li><li class="hover:text-on-surface transition-colors"><a data-path="gig-worker-dashboard" href="#">Income Passport</a></li></ul></div><div class="md:col-span-2 space-y-space-xs"><h4 class="font-eyebrow text-eyebrow uppercase text-eyebrow-violet tracking-wider">Lenders</h4><ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant"><li class="hover:text-on-surface transition-colors"><a data-path="for-lenders" href="#">Partner Solutions</a></li><li class="hover:text-on-surface transition-colors"><a data-path="verification-and-solvency" href="#">Solvency API</a></li><li class="hover:text-on-surface transition-colors"><a data-path="lender-portal" href="#">Lender Dashboard</a></li><li class="hover:text-on-surface transition-colors"><a data-path="credit-offers-marketplace" href="#">Loan Products</a></li></ul></div><div class="md:col-span-3 space-y-space-xs"><h4 class="font-eyebrow text-eyebrow uppercase text-eyebrow-violet tracking-wider">Trust &amp; Compliance</h4><p class="font-caption text-caption text-text-muted">Strictly consensual data sharing governed under DPDP Act and Reserve Bank of India Account Aggregator norms.</p><div class="pt-2"><span class="text-caption font-caption text-on-surface-variant">Support: support@incomepassport.in</span></div></div></div><div class="pt-space-md border-t border-card-border flex flex-col sm:flex-row items-center justify-between gap-4 font-caption text-caption text-text-muted"><div>© 2025 Income Passport Technologies Pvt. Ltd. Bengaluru, India.</div><div class="flex items-center gap-space-md"><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Consent Terms</a><a class="hover:text-on-surface transition-colors" href="#">Security Whitepaper</a></div></div></div></footer></body></html>

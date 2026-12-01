@@ -1,0 +1,13 @@
+{% from 'macros.html' import icon, nextbtn, metric, info with context %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ steps[n] if n < 5 else 'Choose demo profile' }} · Income Passport</title>
+<link rel="stylesheet" href="{{url_for('static',filename='app.css')}}"><link rel="stylesheet" href="{{url_for('static',filename='dashboard.css')}}"><script defer src="{{url_for('static',filename='app.js')}}"></script><link rel="stylesheet" href="{{url_for('static',filename='stitch.css')}}"></head>
+<body class="setup stitch step-{{n}}"><header class="setupbar"><a href="/welcome">{% include 'wordmark.html' %}</a>{% if n==1 %}<select id="language" aria-label="Login language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select>{% endif %}</header>
+<main class="setupflow"><div class="stepintro"><span class="eyebrow">{{'Presenter' if n==12 else 'Account verification'}}</span><span class="simulated">Simulated</span></div><ol class="setupsteps" aria-label="Verification progress">{% for name in steps[1:5] %}
+<li {% if loop.index==n or n==12 and loop.index==4 %}aria-current="step"{% elif loop.index<n %}class="done"{% endif %}><span>{{loop.index}}</span>{{name}}</li>{% endfor %}</ol>
+<div class="setupgrid"><section class="pane action"><h1 id="welcome-title">{{'Welcome' if n==1 else 'Confirm your PAN' if n==2 else 'Allow your bank data' if n==3 else 'Statement received' if n==4 else 'Choose demo profile'}}</h1>
+{% if error %}<p role="alert" class="error">{{error}}</p>{% endif %}
+{% include 'pages/'~n~'.html' %}
+{% if n==1 %}{% include 'pages/0.html' %}{% endif %}
+</section>{% if n==3 %}<aside class="privacy"><i>{{icon('shield')}}</i><h2>What we never access</h2><p>Your consent covers bank transactions for the income assessment.</p><ul><li>Personal contacts</li><li>Photos and videos</li><li>Private messages</li><li>Unrelated phone data</li></ul></aside>{% endif %}</div><div class="setuplinks"><a href="/welcome">How Income Passport works</a></div><small class="setupversion">Scoring engine · {{c.version}}</small></main>{% include 'voice_agent.html' %}</body></html>
+

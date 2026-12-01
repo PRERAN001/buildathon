@@ -1,0 +1,1 @@
+<p class="notice">{{c.history_months|string+' months' if a.full_history else a.statement_weeks|string+' weeks'}} of transactions received</p>{{metric('Account holder',p.name)}}{{metric('Source',co.bank)}}{{metric('Statement fetched on',p.fetch)}}{% if g.j.presenter %}<a href="/presenter" class="secondary">Presenter · Choose demo profile</a>{% endif %}{{nextbtn('Open dashboard')}}

@@ -1,0 +1,80 @@
+{% set peak=a.weekly|max %}
+{% set source_path='/step/5' if unlocked and n!=11 else '' %}
+{% set chart_link=(source_path~'?group=Work+income#records') if n!=11 else '?q=Verified+work+income#records' %}
+<section class="visuals">{% if d.bars %}<div class="pane breakdown-chart">
+        <div class="panelhead">
+            <div>
+                <h2>{{d.chart_title}}</h2>
+                <p>{{"Rounded values shown · calculations use full precision"}}</p>
+            </div>
+        </div>
+        {% set largest=d.bars|map(attribute=1)|max %}{% for name,value,display,href in d.bars %}<a
+            href="{{href}}"><span>{{name}}<b>{{display}}</b></span><i><em
+                    style="width:{{100*value/largest if largest else 0}}%"></em></i></a>{% endfor %}
+    </div>{% else %}<div class="pane trend">
+        <div class="panelhead">
+            <div>
+                <h2>Weekly work income</h2>
+                <p>Sum of verified payouts in each complete week</p>
+            </div>
+            <button class="chart-switch" type="button" aria-label="Switch to bar chart">Line ▾</button>
+        </div>
+        <svg class="plot" viewBox="0 0 640 185" role="img" aria-labelledby="trend-title">
+            <title id="trend-title">Weekly verified income from {{a.start}} to {{a.end}}</title>
+            <defs>
+                <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#8B7CF6" stop-opacity=".27" />
+                    <stop offset="100%" stop-color="#8B7CF6" stop-opacity=".02" />
+                </linearGradient>
+            </defs>
+            {% set scale=([1,((peak/1000)|round(0,'ceil')|int)]|max)*1000 %}
+            {% for part in [0,0.25,0.5,0.75,1] %}{% set y=148-part*130 %}
+            <path d="M57 {{y}}H628" class="gridline" /><text x="45" y="{{y+4}}"
+                text-anchor="end">{{(scale*part)|money}}</text>{% endfor %}
+            {% set coords=namespace(points='') %}{% for day,v in d.weeks %}{% set
+            x=59+loop.index0*566/(d.weeks|length-1) %}{% set y=148-v*130/scale %}{% set
+            coords.points=coords.points~x~','~y~' ' %}{% if loop.index0%2==0 or loop.last %}<text x="{{x}}" y="173"
+                text-anchor="middle">{{day}}</text>{% endif %}{% endfor %}
+            <g class="linegraph">
+                <polygon points="59,148 {{coords.points}}625,148" fill="url(#area)" />
+                <polyline points="{{coords.points}}" fill="none" stroke="#4B2EF0" stroke-width="3"
+                    stroke-linejoin="round" />
+            </g>
+            {% for day,v in d.weeks %}{% set x=59+loop.index0*566/(d.weeks|length-1) %}{% set h=v*130/scale %}<a
+                href="{{source_path}}?group={{'Week' if n==11 else 'Work+income'}}&amp;q={{day|urlencode if n==11 else 'Week+'~loop.index}}#records"
+                aria-label="Week of {{day}}, {{v|money}}">
+                <title>{{day}} · {{v|money}}</title>
+                <circle class="linegraph" cx="{{x}}" cy="{{148-h}}" r="4" fill="white" stroke="#4B2EF0"
+                    stroke-width="2" />
+                <rect class="bargraph" x="{{x-9}}" y="{{148-h}}" width="18" height="{{h}}" rx="2" fill="#8B7CF6" />
+            </a>{% endfor %}
+        </svg>
+        <div class="chartfoot"><span class="keydot"></span> Verified work income <a href="{{chart_link}}">View
+                calculation</a></div>
+    </div>{% endif %}
+    {% set mix=a.categories if n==5 else a.platforms %}{% set total=mix.values()|sum %}<div class="pane">
+        <div class="panelhead">
+            <div>
+                <h2>{{'Credit breakdown' if n==5 else 'Income by platform'}}</h2>
+                <p>{{'Share of all incoming credits' if n==5 else 'Share of verified work income'}}</p>
+            </div>
+        </div>
+        {% if total %}<div class="ringwrap"><svg viewBox="0 0 120 120" role="img"
+                aria-label="Proportional income breakdown">{% set pos=namespace(offset=0) %}{% for key,v in mix.items()
+                %}{% set share=100*v/total %}<circle cx="60" cy="60" r="46" pathLength="100" fill="none"
+                    stroke="var(--series-{{loop.index0%7}})" stroke-width="14"
+                    stroke-dasharray="{{share}} {{100-share}}" stroke-dashoffset="{{-pos.offset}}"
+                    transform="rotate(-90 60 60)">
+                    <title>{{key}} · {{v|money}}</title>
+                </circle>{% set pos.offset=pos.offset+share %}{% endfor %}</svg>
+            <div><small>{{'Raw credits' if n==5 else 'Verified'}}</small><a
+                    href="{{source_path}}?group={{'All+credits' if n==5 else 'Income' if n==11 else 'Work+income'}}{% if n==11 %}&amp;q=Verified+work+income{% endif %}#records">{{total|money}}</a>
+            </div>
+        </div>
+        <ul class="legend">{% for key,v in mix.items() %}<li><span
+                    style="--swatch:var(--series-{{loop.index0%7}})"></span><a
+                    href="{{source_path}}?{{'group' if n==5 else 'q'}}={{(key.replace('_',' ').capitalize() if n==5 else key)|urlencode}}#records">{{key.replace('_','
+                    ')|title}}</a><b>{{(100*v/total)|round(1)}}%</b></li>{% endfor %}</ul>{% else %}<p>No recognised
+            income in this period.</p>{% endif %}
+    </div>
+</section>
