@@ -17,7 +17,7 @@
         <div class="identity"><a href="/welcome">{% include 'wordmark.html' %}</a></div>
         <nav aria-label="Workspace navigation">
             {% if n not in (11,13) %}<h2>WORKSPACE</h2>
-            {% for page,name,glyph in [(0,'Overview','overview'),(5,'Income breakdown','wallet'),(6,'Income
+            {% for page,name,glyph in [(5,'Income breakdown','wallet'),(6,'Income
             Passport','book'),(7,'Safe loan limit','bank'),(8,'Bad-week preview','wave'),(9,'Cost
             card','cost'),(10,'Share passport','share')] %}
             <a href="{{url_for('step',n=page)}}" {% if n==page %}aria-current="page" {% endif
@@ -33,13 +33,13 @@
     <div class="mainarea">
         <header class="topbar">
             <div><button type="button" id="menu" aria-expanded="false" aria-controls="sidebar"
-                    aria-label="Toggle navigation">☰</button><span>Workspace</span><i>/</i><b>{{title}}</b></div><span
-                class="simulated">Simulated</span>
+                aria-label="Toggle navigation">☰</button><span class="workspace-label">Workspace</span><span class="mobile-brand">Gigsathi</span><i>/</i><b>{{title}}</b></div>
+            <span class="profile-mark" role="img" aria-label="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/></svg></span>
         </header>
-        <main id="main">
+        <main id="main">{% if config.VERIFICATION_MODE=='live' and n!=13 %}<small>Sample statement · Income and loan figures use simulated bank data.</small>{% endif %}
             <div class="introline">
                 <div class="intro"><span class="eyebrow">{{'Lender view' if n in (11,13) else 'Verified income' if n in
-                        (0,5,6) else 'Loan simulation' if n in (7,8,9) else 'Income Passport'}}</span>
+                        (5,6) else 'Loan simulation' if n in (7,8,9) else 'Income Passport'}}</span>
                     <h1 id="welcome-title">{{{5:"What counts as work income",6:"Your Income Passport",7:"Your safe loan
                         limit",8:"What if a week is slow?",9:"Total cost, in plain words",10:"Share your Income
                         Passport"}.get(n,title)}}</h1>
@@ -49,13 +49,13 @@
             {% if error %}<p class="error" role="alert">{{error}}</p>{% endif %}
             {% if n==13 %}<p>This share link is invalid, revoked or expired.</p>{% else %}
             {% if n in (8,10,12) %}<section class="action pane">{% include 'pages/'~n~'.html' %}</section>{% endif %}
-            <div class="kpis">{% for card in d.cards %}<a class="kpi" href="{{card.href}}">
+            {% if n not in (9,10) %}<div class="kpis">{% for card in d.cards %}<a class="kpi" href="{{card.href}}">
                     <div><span>{{card.title}}</span>{{navicon(['wallet','wave','bank','cost'][loop.index0])}}</div>
                     <strong>{{card.value}}</strong><small>{{card.explanation}}</small>
-                </a>{% endfor %}</div>
+                </a>{% endfor %}</div>{% endif %}
             {% if n==5 %}{% include "classification.html" %}{% endif %}
             {% if n in (6,7,9,11) %}<section class="action pane">{% include 'pages/'~n~'.html' %}</section>{% endif %}
-            {% if n in (0,5) %}<details>
+            {% if n==5 %}<details>
                 <summary>How the income figures are calculated</summary>
                 <p>All incoming credits total {{a.raw|money}}. Remove own transfers, refunds, loan credits, circular
                     money and unrecognised sources. Recognised work payouts total {{a.total|money}}. A platform’s chart
@@ -66,9 +66,8 @@
                     {{a.fuel|money}} fuel − {{a.emi|money}} EMI = {{a.net|money}}. Estimate: cash expenses are not
                     visible.</p>
             </details>{% endif %}
-            {% include 'charts.html' %}
-            {% include 'records.html' %}
-            {% if n in (0,5) %}<section class="details-area">{% include 'pages/'~n~'.html' %}</section>{% endif %}
+            {% if n not in (9,10) %}{% include 'charts.html' %}{% include 'records.html' %}{% endif %}
+            {% if n==5 %}<section class="details-area">{% include 'pages/'~n~'.html' %}</section>{% endif %}
             {% if n<=10 %}<details class="details-area">
                 <summary>Consent and access</summary>
                 <p>Valid through {{co.expires[:10]}} · {{co.purpose}}</p>

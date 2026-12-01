@@ -33,6 +33,10 @@ def initialize(path=DB):
         CREATE TABLE IF NOT EXISTS bank_tx(id INTEGER PRIMARY KEY,profile INTEGER REFERENCES profiles,ts TEXT,direction TEXT,party TEXT,note TEXT,paise INTEGER CHECK(paise>0));
         CREATE INDEX IF NOT EXISTS tx_profile ON bank_tx(profile,ts);
         CREATE TABLE IF NOT EXISTS journeys(id TEXT PRIMARY KEY,phone TEXT,otp_ok INTEGER DEFAULT 0,kyc INTEGER REFERENCES profiles,stage INTEGER DEFAULT 1,week_income REAL,presenter INTEGER DEFAULT 0);
+        CREATE TABLE IF NOT EXISTS identity_checks(journey TEXT PRIMARY KEY REFERENCES journeys,
+            challenge TEXT,otp_provider TEXT,pan_provider TEXT,pan_suffix TEXT,holder TEXT);
+        CREATE TABLE IF NOT EXISTS sms_attempts(address TEXT NOT NULL, sent_at INTEGER NOT NULL);
+        CREATE TABLE IF NOT EXISTS sms_cooldowns(phone TEXT PRIMARY KEY,sent_at INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS consents(id INTEGER PRIMARY KEY,journey TEXT REFERENCES journeys,profile INTEGER REFERENCES profiles,bank TEXT,data_type TEXT,purpose TEXT,months INTEGER,issued TEXT,expires TEXT,revoked INTEGER DEFAULT 0);
         CREATE TABLE IF NOT EXISTS shares(token TEXT PRIMARY KEY,consent INTEGER UNIQUE REFERENCES consents);
         """)

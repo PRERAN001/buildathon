@@ -1,1 +1,32 @@
-<p>Illustrative, set by the lender.</p>{% if a.first %}{{metric('First loan amount',a.first|money,'/step/7?q=First+loan#records')}}{{metric('Annual interest rate',(c.annual_rate*100)|round|int|string+'%')}}{{metric('Processing fee · '+(c.fee*100)|int|string+'%',(a.first*c.fee)|money,'?group=Fee#records')}}{{metric('Normal tenure',c.weeks|string+' weeks')}}{{metric('Normal weekly instalment',a.baseline|money,'?group=Instalment#records')}}{{metric('Total repayable · normal, including fee',a.normal|money,'?#records')}}{{metric('Total repayable · full-extension upper bound',a.worst|money,'#extension-rule')}}<p id="extension-rule">Deferred payments accrue weekly interest. The upper bound shifts all payments by {{c.max_extension}} weeks. A remaining balance after that extension needs lender manual restructure.</p>{% else %}<p>No loan costs to display.</p>{{limit()}}{% endif %}{{nextbtn('Share passport')}}{% if a.first %}<details><summary>Work through the costs</summary><p>Weekly instalment ≈ {{a.first|money}} ÷ {{a.annuity|round(4)}} = {{a.baseline|money}}. The fee is {{a.first|money}} × {{(c.fee*100)|round|int}}% = {{(a.first*c.fee)|money}}.</p><p>Normal total = {{c.weeks}} unrounded weekly instalments plus the fee = {{a.normal|money}}. For the full-extension upper bound, multiply the instalment sum by (1 + {{c.annual_rate}} ÷ {{c.weeks_per_year}})<sup>{{c.max_extension}}</sup> before adding the same fee. This gives {{a.worst|money}}.</p><p>Each schedule row charges weekly interest on the opening principal. The rest of the instalment reduces the principal carried into the next week.</p></details>{% endif %}
+<section class="cost-card">
+    <p class="cost-sample">Sample terms. Final terms are set by the lender.</p>
+    {% if a.first %}
+    {% set safety_pct = 100*a.baseline/a.low if a.low else 0 %}
+    <h2 class="cost-hero">{{a.baseline|money}} a week for {{c.weeks}} weeks</h2>
+    <p class="cost-daily">About {{(a.baseline/7)|money}} a day</p>
+    <p class="cost-safety {{'warning' if safety_pct > 15 else 'safe'}}">This is {{'%.1f'|format(safety_pct)}}% of your slowest week ({{a.low|money}}).</p>
+    <dl class="cost-rows">
+        <div class="cost-row"><dt>You borrow</dt><dd>{{a.first|money}}</dd></div>
+        <div class="cost-row"><dt>Fee (one time)</dt><dd>{{(a.first*c.fee)|money}}</dd></div>
+        <div class="cost-row"><dt>You pay back in total</dt><dd>{{a.normal|money}}</dd></div>
+        <div class="cost-row"><dt>Extra cost of the loan (fee + interest)</dt><dd>{{(a.normal-a.first)|money}}</dd></div>
+        <div class="cost-row"><dt>Loan length</dt><dd>{{c.weeks}} weeks (up to {{c.max_extension}} more if you have slow weeks)</dd></div>
+    </dl>
+    <p class="cost-slow">Slow week? You pay less, and the loan runs longer. If your loan runs {{c.max_extension}} weeks longer, the most you would pay back is {{a.worst|money}}.</p>
+    <p class="cost-guidance">If you still owe money after the extra weeks, the lender will work out a new plan with you.</p>
+    <details class="cost-details">
+        <summary>How we worked this out</summary>
+        <div class="cost-breakdown">
+            <section><h3>Weekly payment</h3><p>The loan amount ({{a.first|money}}) divided by the weekly payment factor ({{a.annuity|round(4)}}) gives a weekly payment of {{a.baseline|money}}.</p></section>
+            <section><h3>One-time fee</h3><p>The fee is {{(c.fee*100)|round|int}}% of {{a.first|money}}, which is {{(a.first*c.fee)|money}}.</p></section>
+            <section><h3>Total to pay back</h3><p>{{c.weeks}} weekly payments plus the one-time fee come to {{a.normal|money}} in total.</p></section>
+            <section><h3>If the loan runs longer</h3><p>Unpaid amounts accrue interest at {{'%.3f'|format(100*c.annual_rate/c.weeks_per_year)}}% per week. The estimate for the full {{c.max_extension}}-week extension is {{a.worst|money}}, including the fee.</p></section>
+            <section><h3>How interest is applied</h3><p>Each week, interest is added to the remaining balance. The rest of the weekly payment reduces that balance. These are sample terms; the lender sets final terms.</p></section>
+        </div>
+        {% include 'records.html' %}
+    </details>
+    {% else %}
+    <p>No loan costs are available for this profile yet.</p>{{limit()}}
+    {% endif %}
+    {{nextbtn('Share my Income Passport')}}
+</section>

@@ -1,10 +1,49 @@
-<script
-  id="retell-widget"
-  defer
-  src="https://dashboard.retellai.com/retell-widget-v2.js"
-  data-voice-public-key="public_key_12b2769082c14e1a34e43"
-  data-voice-agent-id="agent_71850c3647bfe6adf00e31af2e"
-  data-color="#4B2EF0"
-  data-title="Clear your doubts"
-  data-fab-text="hi"
-></script>
+<button class="voice-agent-launcher" id="voice-agent-launcher" type="button" aria-label="Open voice assistant">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="3" width="6" height="12" rx="3"/>
+    <path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8"/>
+  </svg>
+</button>
+<div class="voice-agent-overlay" id="voice-agent-overlay" aria-hidden="true" inert>
+  <section class="voice-agent-panel" role="dialog" aria-modal="true" aria-labelledby="voice-agent-title">
+    <header class="voice-agent-panel-header">
+      <h2 id="voice-agent-title">Voice assistant</h2>
+      <button class="voice-agent-close" id="voice-agent-close" type="button" aria-label="Close voice assistant">×</button>
+    </header>
+    <div
+      class="voice-agent-embed"
+      data-retell-widget="true"
+      data-voice-public-key="public_key_12b2769082c14e1a34e43"
+      data-voice-agent-id="agent_71850c3647bfe6adf00e31af2e"
+      data-color="#4B2EF0"
+      data-title="Clear your doubts"
+    ></div>
+  </section>
+</div>
+<script defer src="https://dashboard.retellai.com/retell-widget-embed.js"></script>
+<script>
+  const voiceAgentLauncher = document.querySelector('#voice-agent-launcher');
+  const voiceAgentOverlay = document.querySelector('#voice-agent-overlay');
+  const voiceAgentClose = document.querySelector('#voice-agent-close');
+
+  voiceAgentLauncher?.addEventListener('click', () => {
+    voiceAgentOverlay?.removeAttribute('inert');
+    voiceAgentOverlay?.setAttribute('aria-hidden', 'false');
+    voiceAgentOverlay?.classList.add('is-open');
+    voiceAgentClose?.focus();
+  });
+  voiceAgentClose?.addEventListener('click', () => {
+    voiceAgentOverlay?.classList.remove('is-open');
+    voiceAgentOverlay?.setAttribute('aria-hidden', 'true');
+    voiceAgentOverlay?.setAttribute('inert', '');
+    voiceAgentLauncher?.focus();
+  });
+  voiceAgentOverlay?.addEventListener('click', event => {
+    if (event.target === voiceAgentOverlay) voiceAgentClose?.click();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && voiceAgentOverlay?.classList.contains('is-open')) {
+      voiceAgentClose?.click();
+    }
+  });
+</script>

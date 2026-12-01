@@ -1,5 +1,9 @@
 import io
 import math
+import os
+import time
+from dotenv import load_dotenv
+import verification
 import re
 import secrets
 from datetime import date, datetime, timedelta, timezone
@@ -12,7 +16,13 @@ from database import CONFIG as C, DB, connect, initialize
 from engine import assess, simulate
 from dashboard import dashboard, money
 
+load_dotenv(DB.parent/".env")
 app = Flask(__name__)
+app.config["VERIFICATION_MODE"]=os.getenv("VERIFICATION_MODE","live").strip().lower()
+if app.config["VERIFICATION_MODE"] not in ("live","demo"):
+    raise ValueError("VERIFICATION_MODE must be live or demo")
+for key in ("TWILIO_ACCOUNT_SID","TWILIO_AUTH_TOKEN","TWILIO_VERIFY_SERVICE_SID","BULKPE_API_KEY"):
+    app.config[key]=os.getenv(key,"").strip()
 app.config.update(DATABASE=DB, MAX_CONTENT_LENGTH=8192)
 STEPS = ["Welcome","Mobile OTP","PAN check","Bank consent","Fetch statement","Income breakdown","Income Passport","Safe loan limit","Bad-week preview","Cost card","Share passport"]
 
@@ -20,6 +30,8 @@ def now(): return datetime.now(timezone.utc)
 
 @app.before_request
 def context():
+    if request.method=="POST" and request.headers.get("Origin") and request.headers["Origin"]!=request.host_url.rstrip("/"):
+        abort(403)
     g.db = connect(app.config["DATABASE"])
     g.sid = request.cookies.get("passport_session","")
     g.j = one("SELECT * FROM journeys WHERE id=?",g.sid)
@@ -48,8 +60,18 @@ def one(sql,*args): return g.db.execute(sql,args).fetchone()
 def run(sql,*args): return g.db.execute(sql,args)
 def consent(): return one("SELECT * FROM consents WHERE journey=? ORDER BY id DESC LIMIT 1",g.sid)
 def valid(co): return co and not co["revoked"] and co["expires"] > now().isoformat()
+def identity():
+    return one("SELECT * FROM identity_checks WHERE journey=?",g.sid)
+
+def live():
+    return app.config["VERIFICATION_MODE"] == "live"
+
 def onboarding_step(co):
     if not g.j or not g.j["otp_ok"]: return 1
+    if live():
+        receipt=identity()
+        if not receipt or receipt["otp_provider"]!="twilio": return 1
+        if receipt["pan_provider"]!="bulkpe": return 2
     if not g.j["kyc"]: return 2
     if not valid(co) or co["profile"] != g.j["kyc"]: return 3
     if g.j["stage"] < 5: return 4
@@ -92,34 +114,82 @@ def step(n):
     if n==0 and pending==1 and not g.j["phone"]:
         return render_template("welcome_overview.html",a=result(profile(1)),c=C)
     if n==0 and pending: return go(pending)
+    if n==0: return go(5)
     p=profile(g.j["kyc"]) if g.j["kyc"] else None
     a=result(p) if n==4 or not pending else {}
     error=None
+    status=400
     if request.method=="POST":
         f=request.form
         if n==0: return advance(1) if pending else go(0)
-        if n==1:
-            if f.get("action")=="phone":
-                phone=f.get("phone","").strip()
-                if not re.fullmatch("[6-9][0-9]{9}",phone): error="Enter a 10-digit Indian mobile number starting with 6–9."
-                else:
-                    run("UPDATE journeys SET phone=?,otp_ok=0,kyc=NULL,stage=1 WHERE id=?",phone,g.sid)
+        if n in (1,2):
+            try:
+                if n==1 and f.get("action")=="phone":
+                    phone=f.get("phone","").strip()
+                    if not re.fullmatch("[6-9][0-9]{9}",phone):
+                        raise verification.VerificationError("Enter a 10-digit Indian mobile number starting with 6–9.")
+                    challenge=None
+                    if live():
+                        stamp=int(time.time())
+                        address=request.remote_addr or "local"
+                        run("DELETE FROM sms_attempts WHERE sent_at<=?",stamp-600)
+                        if one("SELECT count(*) AS n FROM sms_attempts WHERE address=?",address)["n"]>=10:
+                            raise verification.VerificationError("Too many SMS requests. Try again later.",429)
+                        run("DELETE FROM sms_cooldowns WHERE sent_at<=?",stamp-30)
+                        if not run("INSERT OR IGNORE INTO sms_cooldowns VALUES(?,?)",phone,stamp).rowcount:
+                            raise verification.VerificationError("Wait 30 seconds before requesting another SMS.",429)
+                        run("INSERT INTO sms_attempts VALUES(?,?)",address,stamp)
+                        reservation=secrets.token_hex(16)
+                        run("INSERT OR REPLACE INTO identity_checks(journey,challenge) VALUES(?,?)",g.sid,reservation)
+                        run("UPDATE journeys SET phone=?,otp_ok=0,kyc=NULL,stage=1,week_income=NULL WHERE id=?",phone,g.sid)
+                        run("UPDATE consents SET revoked=1 WHERE journey=?",g.sid)
+                        g.db.commit()
+                        challenge=verification.send_code(app.config,phone)
+                        run("BEGIN IMMEDIATE")
+                        if not run("UPDATE identity_checks SET challenge=? WHERE journey=? AND challenge=?",challenge,g.sid,reservation).rowcount:
+                            raise verification.VerificationError("A newer SMS was requested. Use the latest code.")
+                        return advance(1)
+                    run("INSERT OR REPLACE INTO identity_checks(journey,challenge) VALUES(?,?)",g.sid,challenge)
+                    run("UPDATE journeys SET phone=?,otp_ok=0,kyc=NULL,stage=1,week_income=NULL WHERE id=?",phone,g.sid)
                     run("UPDATE consents SET revoked=1 WHERE journey=?",g.sid)
                     return advance(1)
-            elif g.j["phone"] and f.get("otp")=="123456":
-                run("UPDATE journeys SET otp_ok=1 WHERE id=?",g.sid)
-                return advance(2)
-            else: error="Enter the six-digit demo OTP shown below."
-        elif n==2:
-            pan=f.get("pan","").strip().upper()
-            found=one("SELECT id FROM profiles WHERE pan=?",pan)
-            if not re.fullmatch("[A-Z]{5}[0-9]{4}[A-Z]",pan): error="PAN needs five letters, four digits and one letter."
-            elif not found: error="PAN was not found in the mock registry. Use a listed demo PAN."
-            else:
-                if found["id"]!=g.j["kyc"]:
-                    run("UPDATE consents SET revoked=1 WHERE journey=?",g.sid)
-                    run("UPDATE journeys SET kyc=?,stage=3,week_income=NULL WHERE id=?",found["id"],g.sid)
+                if n==1:
+                    code=f.get("otp","").strip()
+                    if live():
+                        receipt=identity()
+                        challenge=receipt["challenge"] if receipt else None
+                        g.db.commit()
+                        verification.check_code(app.config,challenge,g.j["phone"],code)
+                        run("BEGIN IMMEDIATE")
+                        if not run("UPDATE identity_checks SET otp_provider='twilio',challenge=NULL WHERE journey=? AND challenge=?",g.sid,challenge).rowcount:
+                            raise verification.VerificationError("A newer code was requested. Enter the latest SMS code.")
+                    elif not g.j["phone"] or code!="123456":
+                        raise verification.VerificationError("Enter the six-digit demo OTP shown below.")
+                    run("UPDATE journeys SET otp_ok=1 WHERE id=?",g.sid)
+                    return advance(2)
+                pan=f.get("pan","").strip().upper()
+                if not re.fullmatch("[A-Z]{5}[0-9]{4}[A-Z]",pan):
+                    raise verification.VerificationError("PAN needs five letters, four digits and one letter.")
+                if live():
+                    g.db.commit()
+                    holder=verification.verify_pan(app.config,pan)
+                    run("BEGIN IMMEDIATE")
+                    receipt=identity()
+                    if not receipt or receipt["otp_provider"]!="twilio" or one("SELECT phone FROM journeys WHERE id=?",g.sid)["phone"]!=g.j["phone"]:
+                        return go(1)
+                    run("UPDATE identity_checks SET pan_provider='bulkpe',pan_suffix=?,holder=? WHERE journey=?",pan[-4:],holder,g.sid)
+                    # The AA integration supplies a labelled sample statement, independently of the verified identity.
+                    selected=one("SELECT id FROM profiles ORDER BY id LIMIT 1")
+                else:
+                    selected=one("SELECT id FROM profiles WHERE pan=?",pan)
+                    if not selected:
+                        raise verification.VerificationError("PAN was not found in the mock registry. Use a listed demo PAN.")
+                run("UPDATE consents SET revoked=1 WHERE journey=?",g.sid)
+                run("UPDATE journeys SET kyc=?,stage=3,week_income=NULL WHERE id=?",selected["id"],g.sid)
                 return advance(3)
+            except verification.VerificationError as exc:
+                error=str(exc)
+                status=exc.status
         elif n==3:
             if f.get("agree")!="yes": error="Select the consent box to share the mock bank statement."
             else:
@@ -130,7 +200,7 @@ def step(n):
         elif n==4:
             run("UPDATE journeys SET stage=5 WHERE id=?",g.sid)
             g.db.commit()
-            return go(0)
+            return go(5)
         elif n==8 and a["first"]:
             try:
                 income=float(f.get("income",""))
@@ -141,8 +211,9 @@ def step(n):
                 return advance(9)
         elif n<10: return advance(n+1)
     if pending:
-        return render_template("onboarding.html",n=n,steps=STEPS,p=p,a=a,c=C,co=co,error=error,
-            profiles=run("SELECT name,pan FROM profiles ORDER BY id").fetchall() if n==2 else []), 400 if error else 200
+        g.j=one("SELECT * FROM journeys WHERE id=?",g.sid)
+        return render_template("onboarding.html",n=n,steps=STEPS,p=p,a=a,c=C,co=co,error=error,receipt=identity(),
+            profiles=run("SELECT name,pan FROM profiles ORDER BY id").fetchall() if n==2 else []), status if error else 200
     income=(g.j["week_income"] if g.j["week_income"] is not None else a.get("median",0))
     link=share_link(co) if n==10 else None
     g.db.commit()

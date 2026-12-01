@@ -10,7 +10,7 @@ from database import CONFIG as C, FETCH, connect, initialize
 from engine import assess, simulate
 
 GOLDEN = [
-    (93,20500,10000,{}),
+    (93,21000,10000,{}),
     (50,2000,2000,{}),
     (33,0,0,{}),
     (None,None,None,{}),
@@ -29,6 +29,8 @@ class PassportTests(unittest.TestCase):
         previous=app.config["DATABASE"]
         app.config["DATABASE"]=self.path
         self.addCleanup(app.config.update,DATABASE=previous)
+        self.addCleanup(app.config.update,VERIFICATION_MODE=app.config["VERIFICATION_MODE"])
+        app.config["VERIFICATION_MODE"]="demo"
         self.client=app.test_client()
 
     def data(self,pid):
@@ -136,13 +138,31 @@ class PassportTests(unittest.TestCase):
         self.assertEqual(client.get("/qr").status_code,403)
         self.assertEqual(client.get("/preview?income=100").status_code,403)
         self.assertNotIn('id="sidebar"',client.get("/step/4").get_data(as_text=True))
-        overview=client.post("/step/4",follow_redirects=True).get_data(as_text=True)
-        self.assertIn("Income overview",overview)
-        self.assertNotIn("VERIFICATION",overview)
-        self.assertNotIn("Get started",overview)
+        breakdown_response=client.post("/step/4",follow_redirects=True)
+        breakdown=breakdown_response.get_data(as_text=True)
+        self.assertEqual(breakdown_response.request.path,"/step/5")
+        self.assertIn("What counts as work income",breakdown)
+        self.assertNotIn("Overview",breakdown)
+        self.assertNotIn('href="/step/0"',breakdown)
+        self.assertNotIn("VERIFICATION",breakdown)
+        self.assertNotIn("Get started",breakdown)
+        self.assertTrue(client.get("/").location.endswith("/step/5"))
+        cost=client.get("/step/9").get_data(as_text=True)
+        self.assertIn("Sample terms. Final terms are set by the lender.",cost)
+        self.assertIn("How we worked this out",cost)
+        self.assertIn("Weekly payment breakdown",cost)
+        self.assertIn("Share my Income Passport",cost)
+        self.assertNotIn("Annual interest rate",cost)
+        self.assertNotIn('class="kpi"',cost)
+        share=client.get("/step/10").get_data(as_text=True)
+        self.assertIn("What the lender can review",share)
+        self.assertIn('id="sharelink"',share)
+        self.assertNotIn('class="kpi"',share)
         passport=client.get("/step/6").get_data(as_text=True)
         self.assertIn("How your Stability Score is calculated",passport)
         self.assertEqual(passport.count('class="working"'),5)
+        self.assertEqual(passport.count('class="score-factor"'),5)
+        self.assertIn("Steadier weekly payouts earn more points.",passport)
         self.assertIn("full-precision points",passport)
         returning=app.test_client()
         returning.post("/step/1",data={"action":"phone","phone":"9876543210"})
@@ -154,7 +174,8 @@ class PassportTests(unittest.TestCase):
         self.assertTrue(returning.get("/").location.endswith("/step/3"))
         returning.post("/step/3",data={"agree":"yes"})
         self.assertTrue(returning.get("/").location.endswith("/step/4"))
-        self.assertIn("Income overview",returning.post("/step/4",follow_redirects=True).get_data(as_text=True))
+        returning_breakdown=returning.post("/step/4",follow_redirects=True)
+        self.assertEqual(returning_breakdown.request.path,"/step/5")
         self.assertIn('id="phone"',returning.get("/step/1").get_data(as_text=True))
         self.assertTrue(returning.get("/step/6").location.endswith("/step/1"))
         # Consent expiry restarts at consent and requires a new fetch.

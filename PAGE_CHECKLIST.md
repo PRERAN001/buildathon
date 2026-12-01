@@ -4,7 +4,7 @@ Check figures for the **same worker, statement fetch date and scoring version**.
 
 | Page | Data and actions to check | Reconcile with |
 |---|---|---|
-| Welcome / Income overview | Login form and language selection on entry; verified totals, monthly average, take-home estimate and charts after fetch | Income breakdown for the same worker |
+| Welcome | Product introduction and Get started action before the OTP flow | Income breakdown after fetch |
 | Mobile OTP | Send and verify the demo code. The dashboard remains locked. | Successful verification unlocks PAN |
 | PAN check | Match PAN to the seeded registry. Unknown and malformed PANs show errors. | PAN-verified name on bank consent |
 | Bank consent | Check bank, purpose, requested months, expiry policy and explicit consent | Fetch, share and lender consent scope |
@@ -13,7 +13,7 @@ Check figures for the **same worker, statement fetch date and scoring version**.
 | Income Passport | Score, band, history gate, five component contributions and quality flags | Loan tier, presenter comparison and lender score |
 | Safe loan limit | Conservative week, existing obligations, weekly cap, both ceilings, tier, rounded maximum and first loan | Loan amount on slider, cost card, share and lender page |
 | Bad-week preview | Change weekly income. Check pay now, deferred amount, pauses and extra weeks. The example table treats each historical week as a separate hypothetical case. | Normal instalment on cost card and lender page. Pay plus deferred equals baseline before rounding. |
-| Cost card | Check principal, term, weekly instalment, rate, fee, normal total and full-extension upper bound. Inspect each normal schedule row. | Safe first loan, slider baseline, sum of unrounded scheduled payments plus fee |
+| Cost card | Check amount borrowed, loan length, weekly payment, fee, total to pay back and full-extension upper bound. Open the worked-out breakdown. | Safe first loan, slider baseline, sum of unrounded scheduled payments plus fee |
 | Share / QR | Compare shared figures, open link or scan QR, then revoke consent | Same read-only lender values, link unavailable after revocation or expiry |
 | Lender view | Check monthly income, weekly aggregation, score and breakdown, flags, limits, weekly instalment, consent date and lender disclaimer | Same worker’s income, passport, limit, cost and consent pages |
 | Presenter profile picker | Compare all six seeded profiles; select each, reload its statement and observe the gate or fraud result | Profile-specific worker and lender pages. Switching invalidates the previous share. |
@@ -24,14 +24,14 @@ Rahul’s 12-week scoring window has ₹74,547 in credits. The recognised payout
 
 | Worker | Score | Maximum | First loan | Gate or high flag |
 |---|---:|---:|---:|---|
-| Rahul | 93 | ₹20,500 | ₹10,000 | Clear |
+| Rahul | 93 | ₹21,000 | ₹10,000 | Clear |
 | Meena | 50 | ₹2,000 | ₹2,000 | Clear |
 | Imran | 33 | ₹0 | ₹0 | Unstable tier factor is zero in the supplied config |
 | Arun | Unavailable | Unavailable | Unavailable | Insufficient history |
 | Vikram | 99 | Pending review | Pending review | Circular money |
 | Sonal | 63 | Pending review | Pending review | Window dressing |
 
-Rahul’s weekly cap is ₹857. His first loan has a displayed instalment of ₹409, a ₹200 fee, a normal total of ₹10,835 and a full-extension upper bound of ₹11,234. Displayed amounts use whole rupees. The engine sums at full precision before rounding.
+Rahul’s weekly cap is ₹857. At the configured 18% annual rate, his first loan has a displayed weekly payment of ₹403, a ₹200 fee, a normal total of ₹10,674 and a full-extension upper bound of ₹10,968. Displayed amounts use whole rupees. The engine sums at full precision before rounding.
 
 ## Interaction checks
 

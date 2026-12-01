@@ -104,9 +104,9 @@ def dashboard(n, a, c, presenter_rows=()):
                 interest=balance*c["annual_rate"]/c["weeks_per_year"]
                 principal=a["baseline"]-interest
                 balance=max(0,balance-principal)
-                rows.append(("Instalment",[week,"Instalment",amount(principal),amount(interest),amount(a["baseline"]),amount(balance)]))
+                rows.append(("Weekly payment",[week,"Weekly payment",amount(principal),amount(interest),amount(a["baseline"]),amount(balance)]))
             rows.append(("Fee",[0,"Fee",amount(0),amount(0),amount(a["first"]*c["fee"]),amount(a["first"])]))
-        details=table("Normal repayment schedule",["Week","Type","Principal","Interest","Payment","Remaining principal"],rows,"Type")
+        details=table("Weekly payment breakdown",["Week","Type","Principal","Interest","Payment","Remaining principal"],rows,"Type")
         cards=[limit_card,card("Normal total",money(a["normal"]) if a["first"] else "Unavailable","Sum of scheduled payments + processing fee.",9),
                card("Full-extension total",money(a["worst"]) if a["first"] else "Unavailable",f"Scheduled payments × (1 + weekly rate)^{c['max_extension']} + fee.",9)]
     elif n in (10,11):
