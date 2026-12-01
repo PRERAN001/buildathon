@@ -1,0 +1,5 @@
+.component-help{background:#faf9ff;border:1px solid #e6e1f3;border-radius:14px;padding:0 16px;margin:16px 0;line-height:1.5;color:#2b2938}
+.component-help summary{cursor:pointer;padding:12px 0;font-weight:650;color:#4933a5}
+.component-help dl{margin:4px 0 16px;display:grid;grid-template-columns:minmax(9em,1fr) 3fr;gap:10px 20px}
+.component-help dt{font-weight:650}.component-help dd{margin:0}.component-help h3{font-size:1rem;margin:16px 0 8px}
+@media(max-width:650px){.component-help dl{grid-template-columns:1fr;gap:2px}.component-help dd{margin:0 0 10px}}

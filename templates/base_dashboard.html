@@ -10,7 +10,7 @@
     <script defer src="{{url_for('static',filename='app.js')}}"></script>
     <script defer src="{{url_for('static',filename='dashboard.js')}}"></script>
     <link rel="stylesheet" href="{{url_for('static',filename='stitch.css')}}">
-</head>
+<link rel="stylesheet" href="/static/component-help.css"></head>
 
 <body class="dash stitch page-{{n}}"><a class="skip" href="#main">Skip to content</a>
     <aside id="sidebar">
@@ -46,7 +46,7 @@
                     <p id="welcome-copy">{% if n!=13 %}{{sample.name}} · {{a.start}} to {{a.end}}{% endif %}</p>
                 </div>
             </div>
-            {% if error %}<p class="error" role="alert">{{error}}</p>{% endif %}
+            {% include 'component_help.html' %}{% if error %}<p class="error" role="alert">{{error}}</p>{% endif %}
             {% if n==13 %}<p>This share link is invalid, revoked or expired.</p>{% else %}
             {% if n in (8,10,12) %}<section class="action pane">{% include 'pages/'~n~'.html' %}</section>{% endif %}
             {% if n not in (9,10) %}<div class="kpis">{% for card in d.cards %}<a class="kpi" href="{{card.href}}">

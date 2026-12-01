@@ -30,7 +30,9 @@ class PassportTests(unittest.TestCase):
         app.config["DATABASE"]=self.path
         self.addCleanup(app.config.update,DATABASE=previous)
         self.addCleanup(app.config.update,VERIFICATION_MODE=app.config["VERIFICATION_MODE"])
+        self.addCleanup(app.config.update,BYPASS_IDENTITY_CHECKS=app.config["BYPASS_IDENTITY_CHECKS"])
         app.config["VERIFICATION_MODE"]="demo"
+        app.config["BYPASS_IDENTITY_CHECKS"]=False
         self.client=app.test_client()
 
     def data(self,pid):
@@ -184,6 +186,35 @@ class PassportTests(unittest.TestCase):
         self.assertTrue(client.get("/step/6").location.endswith("/step/3"))
         client.post("/step/3",data={"agree":"yes"})
         self.assertTrue(client.get("/step/6").location.endswith("/step/4"))
+
+    def test_demo_identity_bypass_keeps_identity_screens_and_consent_gate(self):
+        app.config["BYPASS_IDENTITY_CHECKS"]=True
+        client=app.test_client()
+        welcome=client.get("/")
+        self.assertEqual(welcome.status_code,200)
+        self.assertIn(b'href="/step/1"',welcome.data)
+        mobile=client.get("/step/1")
+        self.assertEqual(mobile.status_code,200)
+        self.assertIn(b'id="phone"',mobile.data)
+        self.assertNotIn(b'id="otp"',mobile.data)
+        self.assertTrue(client.post("/step/1",data={"action":"phone","phone":"not a number"}).location.endswith("/step/2"))
+        pan=client.get("/step/2")
+        self.assertEqual(pan.status_code,200)
+        self.assertIn(b'id="pan"',pan.data)
+        self.assertTrue(client.post("/step/2",data={"pan":"not a PAN"}).location.endswith("/step/3"))
+        self.assertEqual(client.get("/step/3").status_code,200)
+        self.assertTrue(client.post("/step/3",data={"agree":"yes"}).location.endswith("/step/4"))
+        completed=client.post("/step/4",follow_redirects=True)
+        self.assertEqual(completed.request.path,"/step/5")
+
+    def test_login_form_origin_policy(self):
+        origin="http://127.0.0.1:5051"
+        page=self.client.get("/step/1",base_url=origin)
+        self.assertEqual(page.headers["Referrer-Policy"],"same-origin")
+        for source,expected in [(origin,400),("null",403),("https://another.example",403)]:
+            response=self.client.post("/step/1",base_url=origin,headers={"Origin":source},
+                                      data={"action":"phone","phone":"invalid"})
+            self.assertEqual(response.status_code,expected)
 
     def test_end_to_end(self):
         client=self.client

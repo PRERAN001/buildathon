@@ -21,10 +21,29 @@ app = Flask(__name__)
 app.config["VERIFICATION_MODE"]=os.getenv("VERIFICATION_MODE","live").strip().lower()
 if app.config["VERIFICATION_MODE"] not in ("live","demo"):
     raise ValueError("VERIFICATION_MODE must be live or demo")
+bypass_identity_setting=os.getenv("BYPASS_IDENTITY_CHECKS","0").strip()
+if bypass_identity_setting not in ("0","1"):
+    raise ValueError("BYPASS_IDENTITY_CHECKS must be 0 or 1")
+app.config["BYPASS_IDENTITY_CHECKS"]=bypass_identity_setting=="1"
+if app.config["BYPASS_IDENTITY_CHECKS"] and app.config["VERIFICATION_MODE"]!="demo":
+    raise ValueError("BYPASS_IDENTITY_CHECKS is available only in demo mode")
 for key in ("TWILIO_ACCOUNT_SID","TWILIO_AUTH_TOKEN","TWILIO_VERIFY_SERVICE_SID","BULKPE_API_KEY"):
     app.config[key]=os.getenv(key,"").strip()
 app.config.update(DATABASE=DB, MAX_CONTENT_LENGTH=8192)
 STEPS = ["Welcome","Mobile OTP","PAN check","Bank consent","Fetch statement","Income breakdown","Income Passport","Safe loan limit","Bad-week preview","Cost card","Share passport"]
+
+def load_component_guide():
+    sections = {}
+    for line in (DB.parent / "COMPONENT_GUIDE.md").read_text(encoding="utf8").splitlines():
+        if line.startswith("## "):
+            terms = []
+            sections[line[3:]] = terms
+        elif line.startswith("- **"):
+            label, meaning = line[4:].split("** — ", 1)
+            terms.append((label, meaning))
+    return sections
+
+app.jinja_env.globals["component_guide"] = load_component_guide()
 
 def now(): return datetime.now(timezone.utc)
 
@@ -37,7 +56,6 @@ def context():
     g.j = one("SELECT * FROM journeys WHERE id=?",g.sid)
     if not g.j and request.endpoint in ("step","presenter"):
         start_login(request.args.get("presenter")=="1")
-
 def start_login(presenter):
     g.sid=secrets.token_urlsafe(32)
     run("INSERT INTO journeys(id,presenter) VALUES(?,?)",g.sid,int(presenter))
@@ -53,7 +71,7 @@ def headers(resp):
     if g.get("j") and request.cookies.get("passport_session") != g.sid:
         resp.set_cookie("passport_session",g.sid,httponly=True,samesite="Lax",secure=request.is_secure)
     resp.headers["Cache-Control"]="no-store"
-    resp.headers["Referrer-Policy"]="no-referrer"
+    resp.headers["Referrer-Policy"]="same-origin"
     return resp
 
 def one(sql,*args): return g.db.execute(sql,args).fetchone()
@@ -65,6 +83,9 @@ def identity():
 
 def live():
     return app.config["VERIFICATION_MODE"] == "live"
+
+def bypass_identity_checks():
+    return app.config["BYPASS_IDENTITY_CHECKS"] and not live()
 
 def onboarding_step(co):
     if not g.j or not g.j["otp_ok"]: return 1
@@ -126,6 +147,11 @@ def step(n):
             try:
                 if n==1 and f.get("action")=="phone":
                     phone=f.get("phone","").strip()
+                    if bypass_identity_checks():
+                        run("DELETE FROM identity_checks WHERE journey=?",g.sid)
+                        run("UPDATE journeys SET phone=NULL,otp_ok=1,kyc=NULL,stage=1,week_income=NULL WHERE id=?",g.sid)
+                        run("UPDATE consents SET revoked=1 WHERE journey=?",g.sid)
+                        return advance(2)
                     if not re.fullmatch("[6-9][0-9]{9}",phone):
                         raise verification.VerificationError("Enter a 10-digit Indian mobile number starting with 6–9.")
                     challenge=None
@@ -168,9 +194,13 @@ def step(n):
                     run("UPDATE journeys SET otp_ok=1 WHERE id=?",g.sid)
                     return advance(2)
                 pan=f.get("pan","").strip().upper()
-                if not re.fullmatch("[A-Z]{5}[0-9]{4}[A-Z]",pan):
+                if bypass_identity_checks():
+                    selected=one("SELECT id FROM profiles ORDER BY id LIMIT 1")
+                    if not selected:
+                        raise RuntimeError("Identity bypass requires at least one demo profile.")
+                elif not re.fullmatch("[A-Z]{5}[0-9]{4}[A-Z]",pan):
                     raise verification.VerificationError("PAN needs five letters, four digits and one letter.")
-                if live():
+                elif live():
                     g.db.commit()
                     holder=verification.verify_pan(app.config,pan)
                     run("BEGIN IMMEDIATE")

@@ -4,7 +4,7 @@
     {% set safety_pct = 100*a.baseline/a.low if a.low else 0 %}
     <h2 class="cost-hero">{{a.baseline|money}} a week for {{c.weeks}} weeks</h2>
     <p class="cost-daily">About {{(a.baseline/7)|money}} a day</p>
-    <p class="cost-safety {{'warning' if safety_pct > 15 else 'safe'}}">This is {{'%.1f'|format(safety_pct)}}% of your slowest week ({{a.low|money}}).</p>
+    <p class="cost-safety {{'warning' if safety_pct > 15 else 'safe'}}">This is {{'%.1f'|format(safety_pct)}}% of your third-lowest earning week ({{a.low|money}}).</p>
     <dl class="cost-rows">
         <div class="cost-row"><dt>You borrow</dt><dd>{{a.first|money}}</dd></div>
         <div class="cost-row"><dt>Fee (one time)</dt><dd>{{(a.first*c.fee)|money}}</dd></div>

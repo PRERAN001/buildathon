@@ -1,0 +1,12 @@
+{% set section = {0:"Welcome and overview",1:"Mobile OTP login",2:"PAN verification",3:"Bank consent",4:"Statement fetch",5:"Income breakdown",6:"Income Passport and Stability Score",7:"Safe loan limit",8:"Bad-week repayment preview",9:"Loan cost card",10:"Share and QR",11:"Lender view",12:"Presenter profile picker",13:"Unavailable passport"}[n|default(0)] %}
+<details class="component-help">
+  <summary>What does each part of this page mean?</summary>
+  <dl>{% for term, meaning in component_guide[section] %}
+    <dt>{{term}}</dt><dd>{{meaning}}</dd>{% endfor %}
+  </dl>
+  {% if n in [5,6,7,8,11] or (n==12 and d is defined) %}
+  <h3>Reading the dashboard</h3>
+  <dl>{% for term, meaning in component_guide["Shared controls"] %}
+    <dt>{{term}}</dt><dd>{{meaning}}</dd>{% endfor %}</dl>
+  {% endif %}
+</details>
